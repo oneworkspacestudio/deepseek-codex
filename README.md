@@ -2,7 +2,7 @@
 
 A native Windows x64 manager for an isolated DeepSeek-powered Codex worker. The standalone preview includes an owner dashboard, a verified native Codex installer, and scoped text tasks through the public Codex app-server protocol.
 
-[Download MyAgent.exe](https://github.com/oneworkspacestudio/deepseek-codex/releases/download/v0.1.0-preview.1/MyAgent.exe) · [Release and checksum](https://github.com/oneworkspacestudio/deepseek-codex/releases/tag/v0.1.0-preview.1) · [Compatibility and acceptance](docs/compatibility.md)
+[Download MyAgent.exe](https://github.com/oneworkspacestudio/deepseek-codex/releases/download/v0.1.0-preview.2/MyAgent.exe) · [Release and checksum](https://github.com/oneworkspacestudio/deepseek-codex/releases/tag/v0.1.0-preview.2) · [Compatibility and acceptance](docs/compatibility.md)
 
 ## Set up on Windows
 
@@ -43,6 +43,6 @@ This preview is distributed through the standalone release channel. MyAccounts i
 
 ## Build and review
 
-Run `./build.ps1 -Version 0.1.0-preview.1` with Go 1.27.5 on Windows. Node, Python, WSL and Docker are unnecessary on the target PC. Run `go test ./...` and `go vet ./...`. To exercise the real native app-server against the synthetic provider, set `MYAGENT_TEST_CODEX_PACKAGE` to the original pinned package archive before testing.
+Run `./build.ps1 -Version 0.1.0-preview.2` with Go 1.27.5 on Windows. Node, Python, WSL and Docker are unnecessary on the target PC. Run `go test ./...` and `go vet ./...`. To exercise the real native app-server against the synthetic provider, set `MYAGENT_TEST_CODEX_PACKAGE` to the original pinned package archive before testing.
 
 [Design decision](docs/adr-001.md) · [Security and permissions](docs/security.md) · [Management API](docs/management-api.md)
