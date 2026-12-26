@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>My Agent · One Workspace</title>
+  <link rel="icon" href="agent.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="agent.svg" alt="" width="37" height="37"><span>My Agent<small>One Workspace</small></span></div>
+  <nav aria-label="Account controls">
+    <a id="workspace" data-workspace-apps-trigger href="/" hidden>Apps</a>
+    <button class="plain" id="logout" hidden>Sign out</button>
+  </nav>
+</header>
+<main>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <section id="auth" class="panel narrow" hidden aria-labelledby="auth-title">
+    <h1 id="auth-title">Sign in to My Agent</h1>
+    <p id="auth-note">Use the owner credentials for this installation.</p>
+    <a class="button primary" id="oidc" href="auth/login" hidden>Continue with MyAccounts</a>
+    <form id="signin" hidden>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+      <button class="primary" type="submit" id="signin-button">Sign in</button>
+    </form>
+  </section>
+  <div id="board" hidden>
+    <section class="intro" aria-labelledby="overview-title">
+      <div><h1 id="overview-title">Agent dashboard</h1><p>Manage your Windows runtime, its DeepSeek connection and the files you choose to share.</p></div>
+      <span class="tag" id="mode"></span>
+    </section>
+    <dl class="signals" aria-label="Connection status">
+      <div><dt>Dashboard</dt><dd id="management-status">Available</dd></div>
+      <div><dt>Agent runtime</dt><dd id="agent-status">Checking</dd></div>
+      <div><dt>DeepSeek</dt><dd id="provider-status">Checking</dd></div>
+      <div><dt>ChatGPT account</dt><dd>Inactive</dd></div>
+      <div><dt>Mobile pairing</dt><dd>Unavailable</dd></div>
+    </dl>
+    <div class="grid">
+      <section class="panel" aria-labelledby="runtime-title">
+        <h2 id="runtime-title">Windows runtime</h2>
+        <p id="version"></p>
+        <div class="actions" id="lifecycle">
+          <button class="primary" data-action="install">Install Codex</button>
+          <button class="primary" data-action="start">Start agent</button>
+          <button data-action="stop">Stop</button>
+          <button data-action="restart">Restart</button>
+        </div>
+        <p class="hint" id="runtime-note" aria-live="polite"></p>
+      </section>
+      <section class="panel" aria-labelledby="connection-title">
+        <h2 id="connection-title">ChatGPT Mobile</h2>
+        <p>OpenAI documents mobile setup through ChatGPT desktop. Headless pairing with a DeepSeek profile is currently unavailable.</p>
+        <a href="https://learn.chatgpt.com/docs/remote-connections" rel="noopener noreferrer" target="_blank">OpenAI connection guide</a>
+      </section>
+      <section class="panel" aria-labelledby="provider-title">
+        <h2 id="provider-title">DeepSeek provider</h2>
+        <form id="provider">
+          <label>API key <input name="key" type="password" placeholder="sk-…" autocomplete="off" maxlength="256" spellcheck="false"></label>
+          <button id="models" type="button">Load live models</button>
+          <label>Model <select name="model" required><option value="">Load models to choose</option></select></label>
+          <label>Daily request limit (UTC) <input name="limit" type="number" min="1" max="200" value="24" required></label>
+          <p class="hint" id="usage"></p>
+          <label id="proof-caption">Confirm owner password <input name="proof" type="password" autocomplete="current-password" maxlength="96"></label>
+          <div class="actions"><button class="primary" type="submit">Save provider</button><button id="clear-key" type="button">Clear key</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="task-title">
+        <h2 id="task-title">Run a scoped task</h2>
+        <p>Copy a text file into the project folder if you want the agent to read it. Tasks can read the selected file and return text.</p>
+        <p class="path" id="project"></p>
+        <form id="task">
+          <label>Task <textarea name="prompt" rows="3" maxlength="8192" placeholder="Summarize the selected document in three points." required></textarea></label>
+          <label>Project filename (optional) <input name="file" maxlength="70" placeholder="notes.md" autocomplete="off" spellcheck="false"></label>
+          <label class="check"><input type="checkbox" name="consent" required> Send this task and any selected file to DeepSeek.</label>
+          <div class="actions"><button class="primary" type="submit">Run task</button><button id="sample" type="button">Test inference</button><button id="cancel" type="button" hidden>Cancel</button></div>
+        </form>
+        <p id="task-status" class="hint" role="status"></p>
+        <pre id="output" hidden aria-label="Agent response"></pre>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">Recent activity</h2>
+      <ul id="audit"></ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

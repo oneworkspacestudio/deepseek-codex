@@ -1,0 +1,6 @@
+My Agent is a One Workspace Studio project.
+The standalone binary incorporates Go libraries whose licenses accompany the release.
+The Codex runtime is obtained separately from the official OpenAI release.
+Codex 0.180.0 source and licence: https://github.com/openai/codex/tree/rust-v0.180.0
+The pinned Windows package includes its own third-party notices under codex-resources/voice.
+No approval by OpenAI or DeepSeek is implied.
