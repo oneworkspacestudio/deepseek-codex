@@ -12,7 +12,8 @@ Test date 26 December 2026. Windows 11 Home x64, build 22631. Codex CLI 0.180.0 
 | OpenAI / DeepSeek account separation | The fallback uses a distinct DeepSeek-only profile. The gateway's dummy credentials test checks that incoming credentials never reach DeepSeek. Combined native mobile enrollment remains unavailable. |
 | DeepSeek official API | Official `/models` responded HTTP 401 without credentials. Live API inference, billing, Flash/Pro tool behavior, image support and real-device persistence require owner credentials and hardware. |
 | Windows clean machine, reboot and sleep/wake | Unverified. A new profile is distinct from a clean Windows installation. |
-| One Workspace installer, adoption and update/rollback | Unverified. A standalone release does not install a managed app. |
+| One Workspace managed install and rollback | Pass on Windows x64 with Preview 159. Verified a fresh install, optional My Agent selection, MyAccounts sign-in, a scoped task, and rollback after upgrading from Preview 158. |
+| Adoption of an existing standalone data directory | Unverified. |
 
 To close the real-device gates, record the exact host CLI and phone app versions and an upstream-supported enrollment path. Use a clean host and a separate authorized test profile. If headless mobile setup becomes available, test account authorization, pairing, a harmless read-only task, approvals and actual DeepSeek usage before enabling the feature. Repeat after dashboard sign-out, worker restart, reboot, sleep/wake and an extended idle interval. Exercise invalid provider keys, expired codes and independent revocation. Do not reuse the primary Codex configuration.
 

@@ -39,7 +39,7 @@ To update a portable install, run `uninstall`, keep the existing private data fo
 - **Worker unavailable** — check the installed runtime and start it from the dashboard. A stopped or sleeping PC cannot serve the agent.
 - **Official phone app** — OpenAI's current guide requires desktop-host setup for the consumer mobile connection. This preview offers no pairing route, and its DeepSeek process has no ChatGPT credentials. [OpenAI Remote connections](https://learn.chatgpt.com/docs/remote-connections)
 
-This preview is distributed through the standalone release channel. MyAccounts integration code uses Workspace's native app host, but the suite catalogue, installer and updater need their own accepted Workspace release before a managed install is available.
+My Agent is also available as an optional app in One Workspace Preview 159. Open **Updates → Check for updates**. If Workspace offers a new installer, choose **Back up and reinstall Workspace**, then check for updates again. Select **My Agent** and choose **Back up and install selected updates**. The managed app uses your One Workspace MyAccounts sign-in. [One Workspace Preview 159](https://github.com/oneworkspacestudio/one-workspace/releases/tag/v0.3.0-preview.159)
 
 ## Build and review
 
